@@ -2,64 +2,293 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>火箭小子</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hirzon | 探空火箭爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 48px 40px;
-    max-width: 480px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-  }
-  .avatar {
-    width: 90px; height: 90px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    margin: 0 auto 20px;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 36px; font-weight: bold;
-  }
-  h1 { font-size: 24px; color: #222; margin-bottom: 8px; }
-  .tagline { color: #888; font-size: 14px; margin-bottom: 28px; }
-  .links { display: flex; flex-direction: column; gap: 12px; }
-  .links a {
-    display: block;
-    padding: 14px;
-    border-radius: 12px;
-    background: #f5f6fa;
-    color: #444;
-    text-decoration: none;
-    font-size: 15px;
-    transition: all 0.2s;
-  }
-  .links a:hover { background: #667eea; color: #fff; transform: translateY(-2px); }
-  footer { margin-top: 28px; font-size: 12px; color: #bbb; }
+:root{--bg:#0a0a0f;--surface:#111118;--card:#16161e;--text:#f0f0f5;--text-sec:#9999aa;--text-dim:rgba(255,255,255,.6);--accent:#d0ff71;--accent-glow:rgba(208,255,113,.35);--accent-dim:rgba(208,255,113,.08);--accent-border:rgba(208,255,113,.25);--border:rgba(255,255,255,.06);--border-light:rgba(255,255,255,.12);--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}html{overflow-x:clip;scroll-behavior:smooth}body{background:var(--bg);color:var(--text-sec);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}a{color:var(--text);text-decoration:none}img{max-width:100%;display:block}ul{list-style:none;margin:0;padding:0}::selection{background:var(--accent);color:var(--bg)}::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+*,*::before,*::after{cursor:none!important}
+@media(pointer:coarse){*,*::before,*::after{cursor:auto!important}}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99999;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--accent);mix-blend-mode:difference;transition:transform .15s cubic-bezier(.16,1,.3,1),opacity .3s}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--accent);opacity:.4;transition:width .4s cubic-bezier(.16,1,.3,1),height .4s cubic-bezier(.16,1,.3,1),opacity .3s,border-color .3s,background .3s}
+.cursor-ring.is-link{width:56px;height:56px;border-color:var(--text);opacity:.7}
+.cursor-ring.is-btn{width:80px;height:80px;background:var(--accent);border-color:var(--accent);opacity:.15}
+.cursor-ring.is-img{width:100px;height:100px;background:var(--text);mix-blend-mode:difference;opacity:.12}
+.cursor-ring.is-circle{width:100px;height:100px;border-width:2px;opacity:1;animation:cursorPulse 1.5s ease-in-out infinite}
+@keyframes cursorPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+.cursor-trail{position:fixed;top:0;left:0;width:5px;height:5px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:99998;will-change:transform}
+.preloader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:grid;place-items:center;transition:opacity .3s,visibility .3s}.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader{width:40px;height:40px;border:2px solid var(--border-light);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.header{position:fixed;top:0;left:0;right:0;z-index:999;padding:12px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding:0 24px}
+.header-pill{display:flex;align-items:center;gap:12px;border:1px solid var(--border-light);border-radius:999px;padding:8px 24px;background:rgba(255,255,255,.03);backdrop-filter:blur(20px)}
+.header-pill nav{border-radius:999px;background:rgba(255,255,255,.06);padding:4px}
+.header-pill ul{display:flex;gap:2px}
+.header-pill a{display:block;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:500;color:var(--text-sec);transition:all .3s}
+.header-pill a:hover,.header-pill a.active{color:var(--bg);background:var(--accent)}
+.header-cta{padding:10px 24px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px;border:none;transition:transform .3s,box-shadow .3s}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--accent-glow)}
+@media(max-width:900px){.header-pill nav{display:none}}
+.sec{padding:100px 0}.sec-lg{padding:140px 0}
+@media(max-width:768px){.sec{padding:60px 0}.sec-lg{padding:80px 0}}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.section-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 var(--accent-glow)}50%{box-shadow:0 0 0 8px transparent}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;font-weight:600;font-size:14px;transition:all .3s;border:none;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--bg)}.btn-primary:hover{box-shadow:0 8px 32px var(--accent-glow);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border-light)}.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.anim-pop{opacity:0;transform:translateY(50px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.anim-pop.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+.hover-lift{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}.hover-lift:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hover-glow{transition:box-shadow .4s}.hover-glow:hover{box-shadow:0 0 30px var(--accent-glow)}
+.hero{height:100vh;min-height:600px;display:grid;grid-template-columns:60px 1fr 60px;position:relative;overflow:hidden}
+.hero-scroll{grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-right:1px solid var(--border)}
+.hero-scroll span{writing-mode:vertical-rl;font-size:11px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase}
+.hero-scroll .bar{width:1px;height:60px;background:var(--border-light);position:relative;overflow:hidden}
+.hero-scroll .bar::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:40%;background:var(--accent);animation:barSlide 2s ease-in-out infinite}
+@keyframes barSlide{0%{top:-40%}100%{top:100%}}
+.hero-content{grid-column:2;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(40px,8vw,160px)}
+.hero-title{margin-bottom:24px}.hero-title .line{display:block;overflow:hidden}.hero-title .line span{display:inline-block;transform:translateY(110%);animation:lineUp .8s cubic-bezier(.16,1,.3,1) forwards}
+.hero-title .line:nth-child(2) span{animation-delay:.1s}.hero-title .line:nth-child(3) span{animation-delay:.2s}
+@keyframes lineUp{to{transform:translateY(0)}}
+.hero-desc{max-width:480px;color:var(--text-dim);font-size:18px;margin-bottom:40px;opacity:0;animation:fadeUp .8s .4s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.hero-cta{display:flex;gap:16px;align-items:center;opacity:0;animation:fadeUp .8s .6s ease forwards}
+.hero-social{grid-column:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border-left:1px solid var(--border)}
+.hero-social a{writing-mode:vertical-rl;font-size:12px;color:var(--text-dim);transition:color .3s}.hero-social a:hover{color:var(--accent)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:1fr}.hero-scroll,.hero-social{display:none}.hero-content{padding:0 24px}}
+.circle-btn{width:160px;height:160px;border-radius:50%;border:1.5px solid var(--text);display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:border-color .5s,color .5s}
+.circle-btn span{position:relative;z-index:1;font-weight:600;font-size:14px;transition:color .5s}
+.circle-btn .fill{position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.circle-btn:hover{border-color:var(--accent)}.circle-btn:hover span{color:var(--bg)}.circle-btn:hover .fill{transform:scale(1)}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border-light)}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr}}
+.service-item{border-bottom:1px solid var(--border-light);border-right:1px solid var(--border-light);perspective:1000px}
+.service-item:nth-child(4n){border-right:none}
+@media(max-width:900px){.service-item:nth-child(2n){border-right:none}}
+@media(max-width:600px){.service-item{border-right:none}}
+.service-link{display:flex;flex-direction:column;height:280px;padding:32px;position:relative;text-decoration:none;transform-style:preserve-3d}
+.service-front{display:flex;flex-direction:column;justify-content:space-between;height:100%;backface-visibility:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.service-front .num{font-size:14px;font-weight:600;color:var(--text-dim)}
+.service-front h4{font-size:28px;font-weight:700;color:var(--text)}
+.service-front .desc{font-size:14px;color:var(--text-dim);max-width:280px}
+.service-front .arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-light);display:grid;place-items:center;color:var(--text-dim)}
+.service-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;background:var(--accent);transform:rotateX(180deg);backface-visibility:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.service-back .num{font-size:80px;font-weight:800;color:var(--bg);opacity:.3;line-height:1}
+.service-back h2{font-size:32px;font-weight:800;color:var(--bg);margin:16px 0}
+.service-back .arrow{width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;align-self:flex-end}
+.service-item:hover .service-front{transform:rotateX(180deg)}.service-item:hover .service-back{transform:rotateX(0deg)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:768px){.project-grid{grid-template-columns:1fr}}
+.project-card{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3}
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.project-card:hover img{transform:scale(1.08)}
+.project-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity .5s}
+.project-card:hover .overlay{opacity:1}
+.project-card .overlay h4{color:var(--text);font-size:20px;transform:translateY(20px);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.project-card:hover .overlay h4{transform:translateY(0)}
+.project-card .overlay .tag{color:var(--accent);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;transform:translateY(20px);transition:transform .5s cubic-bezier(.16,1,.3,1) .05s}
+.project-card:hover .overlay .tag{transform:translateY(0)}
+.project-card.offset-down{transform:translateY(80px)}.project-card.offset-up{transform:translateY(-80px)}
+.marquee{overflow:hidden;white-space:nowrap;padding:40px 0}
+.marquee-track{display:flex;animation:marqueeScroll 25s linear infinite}
+.marquee-track.reverse{animation-direction:reverse}
+.marquee-item{display:flex;align-items:center;gap:40px;flex-shrink:0;padding:0 40px}
+.marquee-item h2{font-size:clamp(48px,7vw,100px);color:var(--border-light);transition:color .5s}
+.marquee-item:hover h2{color:var(--accent)}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-num{font-size:clamp(36px,5vw,56px);font-weight:800;color:var(--accent);line-height:1}
+.stat-label{color:var(--text-dim);margin-top:8px;font-size:14px}
+.form-group{margin-bottom:20px}
+.form-input{width:100%;padding:14px 20px;border-radius:var(--r);border:1px solid var(--border-light);background:var(--surface);color:var(--text);font:16px/1.5 Inter,sans-serif;transition:border-color .3s}
+.form-input:focus{outline:none;border-color:var(--accent)}
+textarea.form-input{min-height:120px;resize:vertical}
+.footer{border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer h5{color:var(--text);font-size:16px;margin-bottom:16px}
+.footer p,.footer a{color:var(--text-dim);font-size:14px;display:block;margin-bottom:8px}
+.footer a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;text-align:center;font-size:12px;color:var(--text-dim)}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar">H</div>
-    <h1>你好，我是 Hirzon</h1>
-    <p class="tagline">这是一个用 AI 代码搭建的个人主页</p>
-    <div class="links">
-      <a href="https://github.com/hirzon111">我的 GitHub</a>
-      <a href="#">项目一（https://hirzon111.github.io/hrion-site/）</a>
-      <a href="#">联系我（1841739812@qq.com）</a>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="preloader"><div class="loader"></div></div>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#"><img src="https://via.placeholder.com/32x32?text=H" alt="" style="height:32px;border-radius:6px"></a>
+    <div class="header-pill">
+      <nav><ul>
+        <li><a class="active" href="#">首页</a></li>
+        <li><a href="#services">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul></nav>
     </div>
-    <footer>? 2026 Hirzon</footer>
+    <button class="header-cta" data-magnetic=".3">联系我</button>
   </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-scroll"><span>Scroll</span><div class="bar"></div></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="line"><span>业余探空火箭</span></span>
+        <span class="line"><span>爱好者</span></span>
+      </h1>
+      <p class="hero-desc">3D建模 · 电路板设计 · 单片机项目 · 探空火箭。我用 SolidWorks 画结构，用单片机写飞控，把想法送上天空。</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary">查看项目</button>
+        <a class="circle-btn" href="#about" data-magnetic=".3"><span>关于我</span><div class="fill"></div></a>
+      </div>
+    </div>
+    <div class="hero-social">
+      <a href="#">GH</a><a href="#">B站</a><a href="#">邮</a>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section class="sec" id="services">
+    <div class="container">
+      <div class="section-tag">技能</div>
+      <h2 class="anim-pop">我能做什么</h2>
+      <div class="service-grid" style="margin-top:60px">
+        <div class="service-item anim-pop d1"><a class="service-link" href="#"><div class="service-front"><span class="num">(01)</span><h4>3D建模</h4><p class="desc">用 SolidWorks 设计火箭结构件、支架与外壳。</p><div class="arrow">→</div></div><div class="service-back"><span class="num">01</span><h2>3D建模</h2><div class="arrow">→</div></div></a></div>
+        <div class="service-item anim-pop d2"><a class="service-link" href="#"><div class="service-front"><span class="num">(02)</span><h4>电路板设计</h4><p class="desc">画原理图、布 PCB，为飞控和传感器做板子。</p><div class="arrow">→</div></div><div class="service-back"><span class="num">02</span><h2>电路板设计</h2><div class="arrow">→</div></div></a></div>
+        <div class="service-item anim-pop d3"><a class="service-link" href="#"><div class="service-front"><span class="num">(03)</span><h4>单片机项目</h4><p class="desc">写固件、读传感器、做数据采集与控制。</p><div class="arrow">→</div></div><div class="service-back"><span class="num">03</span><h2>单片机项目</h2><div class="arrow">→</div></div></a></div>
+        <div class="service-item anim-pop d4"><a class="service-link" href="#"><div class="service-front"><span class="num">(04)</span><h4>探空火箭</h4><p class="desc">从结构到飞控，自己动手做探空火箭。</p><div class="arrow">→</div></div><div class="service-back"><span class="num">04</span><h2>探空火箭</h2><div class="arrow">→</div></div></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section class="sec" id="projects" style="background:var(--surface)">
+    <div class="container">
+      <div class="section-tag">项目</div>
+      <h2 class="anim-pop">做过的东西</h2>
+      <div class="project-grid" style="margin-top:60px">
+        <div class="project-card anim-pop d1"><img src="https://picsum.photos/600/450?random=1" alt=""><div class="overlay"><span class="tag">结构</span><h4>探空火箭箭体设计</h4></div></div>
+        <div class="project-card offset-up anim-pop d2"><img src="https://picsum.photos/600/450?random=2" alt=""><div class="overlay"><span class="tag">电路</span><h4>飞控板 PCB</h4></div></div>
+        <div class="project-card offset-down anim-pop d3"><img src="https://picsum.photos/600/450?random=3" alt=""><div class="overlay"><span class="tag">固件</span><h4>传感器数据采集</h4></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计 -->
+  <section class="sec">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="anim-pop d1"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">建模项目</div></div>
+        <div class="anim-pop d2"><div class="stat-num" data-count="5" data-suffix="+">0</div><div class="stat-label">PCB 板子</div></div>
+        <div class="anim-pop d3"><div class="stat-num" data-count="8" data-suffix="+">0</div><div class="stat-label">单片机项目</div></div>
+        <div class="anim-pop d4"><div class="stat-num" data-count="3" data-suffix="+">0</div><div class="stat-label">火箭尝试</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-item"><h2>SolidWorks</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>PCB</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>MCU</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>Rocketry</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>SolidWorks</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>PCB</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>MCU</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+      <div class="marquee-item"><h2>Rocketry</h2><span style="color:var(--accent);font-size:40px">✦</span></div>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <section class="sec" id="about">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+        <div class="anim-pop">
+          <div class="section-tag">关于我</div>
+          <h2 style="margin-bottom:20px">业余但认真</h2>
+          <p style="color:var(--text-dim);margin-bottom:32px">我是一名业余探空火箭爱好者，平时用 SolidWorks 做 3D 建模，自己画电路板、写单片机程序。没有专业实验室，就在桌面上一点点把想法变成能飞的东西。</p>
+          <button class="btn btn-primary">联系我</button>
+        </div>
+        <div class="anim-pop d2">
+          <img src="https://picsum.photos/600/500?random=10" alt="" style="border-radius:var(--r);width:100%">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="sec" id="contact">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px">
+        <div class="anim-pop">
+          <div class="section-tag">联系</div>
+          <h2 style="margin-bottom:20px">一起聊聊火箭</h2>
+          <p style="color:var(--text-dim)">对探空火箭、3D建模或单片机感兴趣？欢迎找我交流。</p>
+        </div>
+        <div class="anim-pop d2">
+          <div class="form-group"><input class="form-input" placeholder="你的名字"></div>
+          <div class="form-group"><input class="form-input" type="email" placeholder="邮箱"></div>
+          <div class="form-group"><textarea class="form-input" placeholder="想说的话"></textarea></div>
+          <button class="btn btn-primary" style="width:100%">发送</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h5>Hirzon</h5><p>业余探空火箭爱好者 · 3D建模 · 电路板 · 单片机</p></div>
+      <div><h5>技能</h5><a href="#">3D建模</a><a href="#">电路板设计</a><a href="#">单片机</a></div>
+      <div><h5>页面</h5><a href="#">关于</a><a href="#">项目</a><a href="#">联系</a></div>
+      <div><h5>连接</h5><a href="#">GitHub</a><a href="#">B站</a><a href="#">邮箱</a></div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Hirzon. All rights reserved.</div>
+  </div>
+</footer>
+
+<div style="text-align:center;padding:8px 0;font-size:11px;color:#555;font-family:Inter,sans-serif;letter-spacing:.5px;border-top:1px solid var(--border)">
+  cx2118 Script Weaver v9.3.0 &middot; Powered by SkillAI
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  document.querySelector('.preloader')?.classList.add('done');
+  setTimeout(()=>document.querySelector('.preloader')?.remove(),400);
+});
+(function(){const d=document.querySelector('.cursor-dot'),r=document.querySelector('.cursor-ring');if(!d||!r)return;let mx=0,my=0,rx=0,ry=0;document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.left=mx+'px';d.style.top=my+'px'});(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();function rem(){['is-link','is-btn','is-img','is-circle'].forEach(c=>r.classList.remove(c))}document.querySelectorAll('a').forEach(el=>{el.addEventListener('mouseenter',()=>{rem();r.classList.add('is-link')});el.addEventListener('mouseleave',rem)});document.querySelectorAll('button,.btn').forEach(el=>{el.addEventListener('mouseenter',()=>{rem();r.classList.add('is-btn')});el.addEventListener('mouseleave',rem)});document.querySelectorAll('img,.project-card').forEach(el=>{el.addEventListener('mouseenter',()=>{rem();r.classList.add('is-img')});el.addEventListener('mouseleave',rem)});document.querySelectorAll('.circle-btn').forEach(el=>{el.addEventListener('mouseenter',()=>{rem();r.classList.add('is-circle')});el.addEventListener('mouseleave',rem)})})();
+(function(){const N=4,trails=[];for(let i=0;i<N;i++){const t=document.createElement('div');t.className='cursor-trail';document.body.appendChild(t);trails.push({el:t,x:0,y:0})}let mx=0,my=0,on=false;document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;on=true});(function loop(){if(on)trails.forEach((t,i)=>{const p=i===0?{x:mx,y:my}:trails[i-1];t.x+=(p.x-t.x)*.4;t.y+=(p.y-t.y)*.4;t.el.style.transform='translate('+(t.x-2.5)+'px,'+(t.y-2.5)+'px) scale('+(1-i*.15)+')';t.el.style.opacity=(1-i*.25).toFixed(2)});requestAnimationFrame(loop)})})();
+document.querySelectorAll('[data-magnetic]').forEach(el=>{const s=parseFloat(el.dataset.magnetic)||.3;el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*s;const y=(e.clientY-r.top-r.height/2)*s;gsap.to(el,.3,{x,y,ease:'power2.out'})});el.addEventListener('mouseleave',()=>gsap.to(el,.5,{x:0,y:0,ease:'elastic.out(1,.4)'}))});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.anim-pop').forEach(el=>obs.observe(el));
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const t=parseInt(el.dataset.count),s=el.dataset.suffix||'';
+  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,
+    onEnter:()=>gsap.to({v:0},{v:t,duration:1.5,ease:'power2.out',
+      onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+s}})});
+});
+gsap.from('.header-pill',{y:-80,opacity:0,duration:.6,ease:'back.out(1.4)',delay:.2});
+gsap.from('.header-cta',{scale:0,opacity:0,duration:.5,ease:'back.out(2)',delay:.4});
+</script>
 </body>
 </html>
