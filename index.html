@@ -233,6 +233,26 @@ textarea.form-input{min-height:120px;resize:vertical}
     </div>
   </section>
 
+  <!-- 照片展示 + 文字 -->
+  <section class="sec">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+        <div class="anim-pop">
+          <img src="your-photo.jpg" alt="" style="border-radius:var(--r);width:100%">
+        </div>
+        <div class="anim-pop d2">
+          <div style="border:1px solid var(--border-light);border-radius:var(--r);padding:32px;background:var(--surface);min-height:200px">
+            <div class="section-tag">小记</div>
+            <h3 style="color:var(--text);margin-bottom:16px">在这里写标题</h3>
+            <p style="color:var(--text-dim);font-size:15px;line-height:1.8">
+              在这里写你想说的话。可以介绍这张照片背后的故事、项目细节，或者任何想分享的内容。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 联系 -->
   <section class="sec" id="contact">
     <div class="container">
@@ -286,10 +306,4 @@ document.querySelectorAll('[data-count]').forEach(el=>{
   const t=parseInt(el.dataset.count),s=el.dataset.suffix||'';
   ScrollTrigger.create({trigger:el,start:'top 85%',once:true,
     onEnter:()=>gsap.to({v:0},{v:t,duration:1.5,ease:'power2.out',
-      onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+s}})});
-});
-gsap.from('.header-pill',{y:-80,opacity:0,duration:.6,ease:'back.out(1.4)',delay:.2});
-gsap.from('.header-cta',{scale:0,opacity:0,duration:.5,ease:'back.out(2)',delay:.4});
-</script>
-</body>
-</html>
+      onUpdate:function(){el.textContent=Math
