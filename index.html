@@ -306,4 +306,10 @@ document.querySelectorAll('[data-count]').forEach(el=>{
   const t=parseInt(el.dataset.count),s=el.dataset.suffix||'';
   ScrollTrigger.create({trigger:el,start:'top 85%',once:true,
     onEnter:()=>gsap.to({v:0},{v:t,duration:1.5,ease:'power2.out',
-      onUpdate:function(){el.textContent=Math
+      onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+s}})});
+});
+gsap.from('.header-pill',{y:-80,opacity:0,duration:.6,ease:'back.out(1.4)',delay:.2});
+gsap.from('.header-cta',{scale:0,opacity:0,duration:.5,ease:'back.out(2)',delay:.4});
+</script>
+</body>
+</html>
